@@ -13,7 +13,7 @@ if (withFcm) {
 
 android {
     namespace 'com.jeron.app'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.pure.appc0vi81"
@@ -33,6 +33,15 @@ android {
         // litertlm-android مبنية بـJava 21 (class file version 65)؛ الدي-إكسنج يفشل لو هدفنا أوطأ من هذا لما withLlm مفعّل
         sourceCompatibility withLlm ? JavaVersion.VERSION_21 : JavaVersion.VERSION_17
         targetCompatibility withLlm ? JavaVersion.VERSION_21 : JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/**', 'META-INF/{AL2.0,LGPL2.1}', 'META-INF/INDEX.LIST', 'META-INF/DEPENDENCIES']
+        }
+        jniLibs {
+            useLegacyPackaging = true
+        }
     }
 
     sourceSets {
@@ -60,7 +69,7 @@ dependencies {
     if (withLlm) {
         implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
         // نموذج امبد المحلي (Gemma 4) عبر LiteRT-LM الرسمي من Google
-        implementation 'com.google.ai.edge.litertlm:litertlm-android:latest.release'
+        implementation 'com.google.ai.edge.litertlm:litertlm-android:0.20.0'
     }
     if (withFcm) {
         implementation platform('com.google.firebase:firebase-bom:33.5.1')

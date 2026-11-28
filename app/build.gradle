@@ -13,7 +13,7 @@ if (withFcm) {
 
 android {
     namespace 'com.jeron.app'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.pure.appc0vi81"
